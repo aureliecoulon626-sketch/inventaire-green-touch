@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventaire Green Touch</title>
+<meta name="claude:search" content="Application mobile de saisie d'inventaire de gazon synthétique et d'accessoires. On choisit l'emplacement, la position, la référence en tapant quelques lettres, le fournisseur et les dimensions de chaque rouleau, puis on envoie la ligne dans un formulaire Microsoft Forms. Gros boutons verts, pensée pour le téléphone au dépôt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#1d5a2e;--g2:#2f7d43;--acc:#f2b705;--bg:light-dark(#f4f6f2,#0e1510);--card:light-dark(#fff,#16201a);--ink:light-dark(#15201a,#e8efe9);--mut:light-dark(#5b6a60,#9fb0a4);--line:light-dark(#d8e0d9,#2a3a2f);--red:#b3261e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--g);color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:5}
+header .row{display:flex;align-items:center;gap:10px;max-width:720px;margin:auto}
+h1{font:700 26px/1.05 'Barlow Condensed',sans-serif;margin:0;flex:1}
+#who{background:#ffffff22;color:#fff;border:0;border-radius:20px;padding:8px 14px;font:600 15px Barlow;min-height:40px}
+main{max-width:720px;margin:auto;padding:12px 14px 140px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font:700 20px/1.1 'Barlow Condensed',sans-serif;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+h2 b{background:var(--g);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;font-size:15px}
+h2 span{margin-left:auto;font:500 14px Barlow;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;max-height:240px;overflow:auto;padding:2px}
+button,.btn{font:600 16px Barlow,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-height:46px;padding:8px 10px;cursor:pointer;text-align:center}
+button.on{background:var(--g);border-color:var(--g);color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+input{font:500 18px Barlow;width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink)}
+#res{display:grid;gap:6px;margin-top:8px;max-height:300px;overflow:auto}
+#res button{text-align:left}
+.pick{margin-top:8px;padding:10px 12px;border-radius:10px;background:light-dark(#e6efe2,#1f3326);font-weight:600}
+.pick:empty{display:none}
+.roll{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end}
+.roll label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.dic{display:grid;gap:4px;font-weight:600}
+textarea{font:500 18px Barlow;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink);resize:vertical}
+#dadd{margin-top:8px;width:100%;background:var(--g);border-color:var(--g);color:#fff}
+#add{margin-top:8px;width:100%;background:var(--g2);border-color:var(--g2);color:#fff}
+#rolls{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+#rolls li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;font-weight:600}
+#rolls li span{flex:1}#rolls li em{font-style:normal;color:var(--mut);font-weight:500}
+#rolls li button{min-height:38px;min-width:44px;padding:0;color:var(--red)}
+.tot{display:flex;gap:16px;margin-top:10px;font:700 22px 'Barlow Condensed'}
+.tot small{display:block;font:500 13px Barlow;color:var(--mut)}
+.d{display:flex;align-items:center;gap:10px;margin-top:12px}
+.d button{flex:none;width:64px}.d button.on{background:var(--red);border-color:var(--red)}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+footer .in{max-width:720px;margin:auto;display:grid;gap:6px}
+#sum{font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gos{display:grid;gap:6px;max-height:40vh;overflow:auto}
+.go{display:block;text-decoration:none;background:var(--g);color:#fff;border-color:var(--g);font:700 19px 'Barlow Condensed';padding:11px}
+.go.off{background:var(--line);border-color:var(--line);color:var(--mut);pointer-events:none}
+.go.sent{background:var(--card);color:var(--g);border-color:var(--g)}
+#next{display:none;background:var(--acc);border-color:var(--acc);color:#1b1b1b}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+dialog{border:0;border-radius:16px;padding:18px;max-width:340px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+#hist{font-size:14px;color:var(--mut);margin:0;padding-left:18px}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
+</style>
+</head>
+<body>
+<header><div class="row"><h1>Inventaire Green Touch</h1><button id="who" type="button">Qui remplit ?</button></div></header>
+<main>
+<section>
+ <h2><b>1</b>Emplacement</h2>
+ <div class="grid" id="emp"></div>
+</section>
+<section>
+ <h2><b>2</b>Position <span id="posv"></span></h2>
+ <div class="chips" id="pos"><p class="note">Choisissez d'abord l'emplacement.</p></div>
+</section>
+<section>
+ <h2><b>3</b>Référence</h2>
+ <div class="seg"><button type="button" id="kG" class="on">Gazon</button><button type="button" id="kA">Accessoire</button></div>
+ <input id="q" type="search" placeholder="Tapez 3 lettres (ex. stu)" autocomplete="off">
+ <div id="res"></div>
+ <div class="pick" id="refv"></div>
+</section>
+<section>
+ <h2><b>4</b>Fournisseur</h2>
+ <div class="grid" id="fou"></div>
+</section>
+<section id="sG">
+ <h2><b>5</b>Rouleaux</h2>
+ <label class="dic">🎤 Dicter (micro du clavier)<textarea id="dic" rows="2" placeholder="Ex : 3 par 5 et 2 fois 4 par 25 et 1 virgule 45 par 30"></textarea></label>
+ <button type="button" id="dadd">Ajouter les rouleaux dictés</button>
+ <p class="note" id="dmsg">Touchez la case, puis le micro 🎤 du clavier, et dites les rouleaux.</p>
+ <p class="note" style="margin-top:12px">Ou un par un :</p>
+ <div class="roll">
+  <label>Nombre<input id="n" inputmode="numeric" value="1"></label>
+  <label>Largeur (m)<input id="w" inputmode="decimal" placeholder="4"></label>
+  <label>Longueur (m)<input id="l" inputmode="decimal" placeholder="25"></label>
+ </div>
+ <button type="button" id="add">+ Ajouter ce rouleau</button>
+ <ul id="rolls"></ul>
+ <div class="tot"><div><small>Rouleaux</small><span id="tn">0</span></div><div><small>Total m²</small><span id="ts">0</span></div></div>
+</section>
+<section id="sA" hidden>
+ <h2><b>5</b>Quantité</h2>
+ <input id="qa" inputmode="numeric" placeholder="Nombre de pièces, sacs, cartons">
+</section>
+<section>
+ <div class="d"><button type="button" id="dd">D</button><span>Toucher <b>D</b> seulement si c'est <b>défectueux</b> (abîmé, sale, déchiré).</span></div>
+</section>
+<section>
+ <h2>Mes envois sur ce téléphone</h2>
+ <ol id="hist"></ol>
+</section>
+</main>
+<footer><div class="in">
+ <div id="sum">Remplissez les étapes 1 à 5.</div>
+ <div id="gos"></div>
+ <button type="button" id="next">Envoyé ✓ — ligne suivante</button>
+</div></footer>
+<dialog id="dlg"><h2>Qui remplit ?</h2><div class="grid" id="people"></div></dialog>
+<script>
+{
+const seq=(f,a,b)=>Array.from({length:b-a+1},(_,i)=>f(a+i));
+const p2=i=>String(i).padStart(2,'0');
+const OTHER='Autre accessoires';
+const EMP=[
+ ['Entrepôt 1 (intérieur)','E1 · Intérieur',seq(i=>'1.'+p2(i),1,30)],
+ ['Entrepôt 1 – containers','E1 · Containers',seq(i=>'Container '+i,1,10)],
+ ['Entrepôt 1 – extérieur devant','E1 · Extérieur devant',['Entre container 1 et 2','Entre container 7 et 9']],
+ ['Entrepôt 2 (intérieur)','E2 · Intérieur',seq(i=>'2.'+p2(i),1,30)],
+ ['Entrepôt 2 – devant (containers)','E2 · Devant (cont. 3-4)',['Container 3','Container 4']],
+ ['Entrepôt 2 – arrière (containers)','E2 · Arrière (cont. 5-6)',['Container 5','Container 6']],
+ ['Entrepôt 2 – arrière (sol)','E2 · Arrière sol',seq(i=>'Sol '+i,1,40)]
+];
+const GAZ="AMARILLO (Green Eco)|BERMUDE 40MM|BUDDY (Green Mania)|C-NATUREL (Green Touch)|DUBAÏ LIM ED|FANATIC MAUREA 50MM|GOLF (Green Eco)|GOLF XTREME 20MM (Green)|HELIOS (Green Touch)|LUCKY (Green Touch)|NATURALMENTE (Green Touch)|OSIRIS (Green Touch)|PRAIRIE CHIC 2 (Green Touch)|PRAIRIE LUXE TERRA (Green Touch)|PRAIRIE PURE (Green Touch)|PRAIRIE SENSO (Green Touch)|RIO (Green Touch)|SAFE (Green)|SENSATION (Green Touch)|STARTY (Green Eco)|STEP ONE + (Green Eco)|STRONGER (Green Touch)|STRONGY (Green Eco)|STRONGY PLUS|STUNT (Green Eco)|SUNNY (Green Mania)|SUPREME (Green Eco)|SWEET (Green Eco)|TOPY 15MM|TURBO|VRAC (Green Touch)|WORLD CUP RUGBY FA60".split('|');
+const ACC="ANTI HERBA 1M X 25ML|ANTI HERBA 2M X 25ML|BANDE DE PONTAGE PROTAPE 20CM X 20ML|BROSSE MY BRUSH PRO|CARTOUCHE MASTIC COLLE 290 ML|COLLE BI-COMPOSANTE PROGLUE 10,80KG|DALLE AMORTISSANTE 1,50M DOMO FLEX|DALLE AMORTISSANTE 2M DOMO FLEX|DALLES|EASY BORDER KIT 4,80ML|EASY GRAVEL SPLITGRAVEL 80X80CM|EASY TAPE ADHESIVE 10CM X 5ML|EASY TAPE ADHESIVE 12CM X 10ML|GREEN FRESH 10KG|GREEN FRESH 25KG|GREEN PEP'S 5L|HAIE ARTIFICIELLE HELIX 100X100|HAIE ARTIFICIELLE LAURIER CERISE 100X100|HAIE ARTIFICIELLE LAURUS 100X100|HAIE ARTIFICIELLE LENTISC 100X100|HAIE ARTIFICIELLE MIX FOLIUM 100X100|HAIE ARTIFICIELLE VILLOSA 100X100|LIGNE DE JEUX ML|LIM BANDE SPORTAPE ML|LIM SPORT COLLE 11KG|MAX GLUE PU 250GR 20M²|MAX GLUE PU 500GR 30M²|MAX GLUE PU 750GR 40M²|MY BRUSH COMBO|OH MY SHOCK PAD 150X100|PAIRE DE FOURCHE A GUIDON|POINTE A GAZON 140MM 2,5KG|PUZZLE SHOCK PAD 17MM 100X120|SAC DE SABLE HN 31 25KG|STOPSHOCK PAD 26MM 200X150".split('|');
+const FOU=['PG','VIVA','CCG','AVG','SLG','KING','QS AHESIV','PATE'];
+const PEOPLE=['Alex','Pauline','Julie','Flo'];
+/* Lien prérempli Microsoft Forms : à compléter avec le lien fourni par le bureau.
+   base = adresse du formulaire ; p = identifiant de chaque question dans le lien. */
+const FORM={base:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=OrahRn-cOEm9PAaAOSignqTWBGJ2aslKqs9y6bwU2JZUQjRUQ1gyVFRIUFY4TFEwODZTV1hNUzVMUS4u',p:{ent:'r12753c9a3c13463d960cb1dbaf85f2ab',pos:'r61095e173a7b4106b0100a092eb577c1',etat:'r6b087c5f4be4446b8573216bd2cc4396',ref:'r3598e3be2d4443e99df275e0f7d2aaa0',four:'reca0b204a8a94ca18bc24500d9061fd7',qte:'r44bdf8eeafd14248a28007db8d08527b',larg:'rbf8b9f17eff442a79f5da917adfde009',long:'raab40dfadead469cbfa543d0a8557843',par:'r09fd988bf45e499594c61ea38071c549'}};
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const num=s=>{const v=parseFloat(String(s).replace(',','.').replace(/[^0-9.]/g,''));return isFinite(v)?v:0};
+const fr=v=>String(Math.round(v*100)/100).replace('.',',');
+const store=(k,v)=>{try{v===undefined?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+
+let S={who:load('gt_who',''),emp:load('gt_emp',-1),pos:load('gt_pos',''),kind:'G',ref:'',four:'',rolls:[],qa:'',d:false,sent:[]};
+let hist=load('gt_hist',[]);
+
+function boot(saved){
+ if(saved&&saved.S)S=Object.assign(S,saved.S);
+ $('emp').innerHTML=EMP.map((e,i)=>`<button type="button" data-i="${i}">${esc(e[1])}</button>`).join('');
+ $('fou').innerHTML=FOU.map(f=>`<button type="button" data-f="${esc(f)}">${esc(f)}</button>`).join('');
+ $('people').innerHTML=PEOPLE.map(p=>`<button type="button" data-p="${esc(p)}">${esc(p)}</button>`).join('');
+ $('emp').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.emp=+b.dataset.i;S.pos='';store('gt_emp',S.emp);render()};
+ $('pos').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pos=b.dataset.v;store('gt_pos',S.pos);render()};
+ $('fou').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.four=b.dataset.f;render()};
+ $('kG').onclick=()=>{S.kind='G';S.ref='';$('q').value='';render()};
+ $('kA').onclick=()=>{S.kind='A';S.ref='';$('q').value='';render()};
+ $('q').oninput=renderRes;
+ $('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ref=b.dataset.r;$('q').value='';render()};
+ $('add').onclick=addRoll;
+ $('dadd').onclick=addDict;
+ $('l').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addRoll()}};
+ $('rolls').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.rolls.splice(+b.dataset.k,1);render()};
+ $('qa').oninput=()=>{S.qa=$('qa').value;render()};
+ $('dd').onclick=()=>{S.d=!S.d;render()};
+ $('who').onclick=()=>$('dlg').showModal();
+ $('people').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.who=b.dataset.p;store('gt_who',S.who);$('dlg').close();render()};
+ $('gos').onclick=e=>{const a=e.target.closest('a');if(!a||a.classList.contains('off'))return;
+  const k=a.dataset.k;if(!S.sent.includes(k)){S.sent.push(k);hist.unshift(`${S.pos} · ${S.ref} · ${a.dataset.h}${S.d?' · D':''}`);hist=hist.slice(0,40);store('gt_hist',hist);renderHist()}
+  setTimeout(render,50)};
+ $('next').onclick=()=>{S.ref='';S.four='';S.rolls=[];S.qa='';S.d=false;S.sent=[];$('qa').value='';render();scrollTo({top:0})};
+ $('qa').value=S.qa;
+ render();renderHist();
+ if(!S.who)$('dlg').showModal();
+}
+const NUMW={zero:0,un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16,'dix-sept':17,'dix-huit':18,'dix-neuf':19,vingt:20,trente:30,quarante:40,cinquante:50};
+function parseDict(txt){
+ let t=' '+norm(txt).replace(/[.;!?]/g,' ')+' ';
+ t=t.replace(/(\d)\s*,\s*(\d)/g,'$1.$2').replace(/(\d)\s*virgule\s*(\d)/g,'$1.$2');
+ t=t.replace(/\b(\d+)\s*m(?:etres?)?\s*(\d{1,2})\b/g,'$1.$2');
+ t=t.replace(/[a-z]+(?:-[a-z]+)*/g,w=>{if(w in NUMW)return String(NUMW[w]);const ps=w.split('-');return ps.every(x=>x in NUMW)?String(ps.reduce((a,x)=>a+NUMW[x],0)):w});
+ t=t.replace(/(\d)\s+virgule\s+(\d)/g,'$1.$2');
+ t=t.replace(/\b(?:metres?|m)\b/g,' ').replace(/[x×*]|\bsur\b/g,' par ');
+ const out=[],re=/(?:(\d+)\s*(?:fois|rouleaux?)\s*(?:de\s*)?)?(\d+(?:\.\d+)?)\s*par\s*(\d+(?:\.\d+)?)/g;
+ const rest=t.replace(re,(m0,a,b,c)=>{out.push([a?+a:1,+b,+c]);return ' | '});
+ const bad=rest.split('|').map(x=>x.replace(/\b(et|puis|de|rouleaux?|le|les)\b|[,+\n]/g,' ').trim()).filter(Boolean);
+ return {out,bad};
+}
+function addDict(){
+ const {out,bad}=parseDict($('dic').value);
+ out.forEach(r=>S.rolls.push(r));
+ $('dmsg').textContent=(out.length?out.length+' ligne(s) ajoutée(s). ':'')+(bad.length?'Pas compris : « '+bad.join(' », « ')+' » — à corriger.':'');
+ $('dmsg').style.color=bad.length?'var(--red)':'';
+ if(!bad.length)$('dic').value='';
+ render();
+}
+function addRoll(){
+ const n=Math.max(1,Math.round(num($('n').value)||1)),w=num($('w').value),l=num($('l').value);
+ if(!(w>0&&l>0)){($('w').value?$('l'):$('w')).focus();return}
+ S.rolls.push([n,w,l]);$('n').value=1;$('w').value='';$('l').value='';$('w').focus();render();
+}
+const tot=()=>S.rolls.reduce((a,[n,w,l])=>({n:a.n+n,s:a.s+n*w*l}),{n:0,s:0});
+const rollText=()=>S.rolls.map(([n,w,l])=>(n>1?n+' fois ':'')+fr(w)+' par '+fr(l)).join(' et ');
+function renderRes(){
+ const list=S.kind==='G'?GAZ:ACC,t=norm($('q').value.trim());
+ const words=t.split(/\s+/).filter(Boolean);
+ if(S.ref&&!t){$('res').innerHTML='';return}
+ const hits=list.filter(r=>words.every(w=>norm(r).includes(w)));
+ $('res').innerHTML=hits.map(r=>`<button type="button" data-r="${esc(r)}" class="${r===S.ref?'on':''}">${esc(r)}</button>`).join('')||'<p class="note">Aucun résultat.</p>';
+}
+const groups=()=>{const m=new Map();S.rolls.forEach(([n,w,l])=>{const k=w+'x'+l;const g=m.get(k)||[0,w,l];g[0]+=n;m.set(k,g)});return [...m.values()]};
+function url(g){
+ if(!FORM.base)return '';
+ const v={ent:EMP[S.emp][0],pos:S.pos,etat:S.d?'D':'',ref:S.ref,four:S.four,qte:g?String(g[0]):S.qa,larg:g?fr(g[1]):'',long:g?fr(g[2]):'',par:S.who};
+ const q=Object.entries(v).filter(([k,x])=>x&&FORM.p[k]).map(([k,x])=>FORM.p[k]+'='+encodeURIComponent(k==='etat'?JSON.stringify([x]):JSON.stringify(x)));
+ return q.length?FORM.base+(FORM.base.includes('?')?'&':'?')+q.join('&'):FORM.base;
+}
+function render(){
+ $('who').textContent=S.who||'Qui remplit ?';
+ [...$('emp').children].forEach((b,i)=>b.classList.toggle('on',i===S.emp));
+ const e=EMP[S.emp];
+ $('pos').innerHTML=e?[...e[2],OTHER].map(p=>`<button type="button" data-v="${esc(p)}" class="${p===S.pos?'on':''}">${esc(p.replace('Container ','Cont. ').replace('Entre container ','Entre ').replace(OTHER,'Autre acc.'))}</button>`).join(''):'<p class="note">Choisissez d\'abord l\'emplacement.</p>';
+ $('posv').textContent=S.pos;
+ $('kG').classList.toggle('on',S.kind==='G');$('kA').classList.toggle('on',S.kind==='A');
+ $('q').placeholder=S.kind==='G'?'Tapez 3 lettres (ex. stu)':'Tapez 3 lettres (ex. glu)';
+ renderRes();
+ $('refv').textContent=S.ref?'✓ '+S.ref:'';
+ [...$('fou').children].forEach(b=>b.classList.toggle('on',b.dataset.f===S.four));
+ $('sG').hidden=S.kind!=='G';$('sA').hidden=S.kind!=='A';
+ $('rolls').innerHTML=S.rolls.map(([n,w,l],k)=>`<li><span>${n>1?n+' × ':''}${fr(w)} × ${fr(l)} m</span><em>${fr(n*w*l)} m²</em><button type="button" data-k="${k}" aria-label="Supprimer">✕</button></li>`).join('');
+ const t=tot();$('tn').textContent=t.n;$('ts').textContent=fr(t.s);
+ $('dd').classList.toggle('on',S.d);
+ const okQ=S.kind==='G'?S.rolls.length>0:num(S.qa)>0;
+ const ok=S.who&&e&&S.pos&&S.ref&&S.four&&okQ;
+ const miss=[!S.who&&'qui',!e&&'emplacement',!S.pos&&'position',!S.ref&&'référence',!S.four&&'fournisseur',!okQ&&(S.kind==='G'?'rouleaux':'quantité')].filter(Boolean);
+ $('sum').textContent=ok?`${S.pos} · ${S.ref} · ${S.kind==='G'?t.n+' rouleau(x), '+fr(t.s)+' m²':'qté '+S.qa}${S.d?' · défectueux':''}`:'À compléter : '+miss.join(', ');
+ const items=S.kind==='G'?groups().map(g=>({k:g[1]+'x'+g[2],g,h:`${g[0]} rlx ${fr(g[1])} × ${fr(g[2])}`})):[{k:'acc',g:null,h:'qté '+S.qa}];
+ if(!ok){$('gos').innerHTML='<a class="btn go off" href="#">Envoyer dans Forms</a>';$('next').style.display='none';return}
+ const N=items.length;
+ $('gos').innerHTML=items.map((it,i)=>{const u=url(it.g),done=S.sent.includes(it.k);
+  return `<a class="btn go${u?'':' off'}${done?' sent':''}" data-k="${esc(it.k)}" data-h="${esc(it.h)}" target="_blank" rel="noopener" href="${esc(u||'#')}">${done?'✓ Envoyé':'Envoyer'}${N>1?' '+(i+1)+'/'+N:''} · ${esc(it.h)}</a>`}).join('');
+ $('next').style.display=items.every(it=>S.sent.includes(it.k))?'block':'none';
+}
+function renderHist(){$('hist').innerHTML=hist.map(h=>`<li>${esc(h)}</li>`).join('')||'<li>Rien pour l\'instant.</li>'}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
