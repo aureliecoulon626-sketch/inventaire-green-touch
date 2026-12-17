@@ -123,10 +123,10 @@ const p2=i=>String(i).padStart(2,'0');
 const OTHER='Autre accessoires';
 const EMP=[
  ['Entrepôt 1 (intérieur)','E1 · Intérieur',seq(i=>'1.'+p2(i),1,30)],
- ['Entrepôt 1 – containers','E1 · Containers',seq(i=>'Container '+i,1,10)],
+ ['Entrepôt 1 – containers','E1 · Containers',seq(i=>'Container '+i,1,10).flatMap(c=>c==='Container 3'?['Container 3 dessus','Container 3 intérieur']:[c])],
  ['Entrepôt 1 – extérieur devant','E1 · Extérieur devant',['Entre container 1 et 2','Entre container 7 et 9']],
  ['Entrepôt 2 (intérieur)','E2 · Intérieur',seq(i=>'2.'+p2(i),1,30)],
- ['Entrepôt 2 – devant (containers)','E2 · Devant (cont. 3-4)',['Container 3','Container 4']],
+ ['Entrepôt 2 – devant (containers)','E2 · Devant (cont. 3-4)',['Container 3 dessus','Container 3 intérieur','Container 4']],
  ['Entrepôt 2 – arrière (containers)','E2 · Arrière (cont. 5-6)',['Container 5','Container 6']],
  ['Entrepôt 2 – arrière (sol)','E2 · Arrière sol',seq(i=>'Sol '+i,1,40)]
 ];
@@ -224,7 +224,7 @@ function render(){
  $('who').textContent=S.who||'Qui remplit ?';
  [...$('emp').children].forEach((b,i)=>b.classList.toggle('on',i===S.emp));
  const e=EMP[S.emp];
- $('pos').innerHTML=e?[...e[2],OTHER].map(p=>`<button type="button" data-v="${esc(p)}" class="${p===S.pos?'on':''}">${esc(p.replace('Container ','Cont. ').replace('Entre container ','Entre ').replace(OTHER,'Autre acc.'))}</button>`).join(''):'<p class="note">Choisissez d\'abord l\'emplacement.</p>';
+ $('pos').innerHTML=e?[...e[2],OTHER].map(p=>`<button type="button" data-v="${esc(p)}" class="${p===S.pos?'on':''}">${esc(p.replace('Container ','Cont. ').replace(' intérieur',' int.').replace('Entre container ','Entre ').replace(OTHER,'Autre acc.'))}</button>`).join(''):'<p class="note">Choisissez d\'abord l\'emplacement.</p>';
  $('posv').textContent=S.pos;
  $('kG').classList.toggle('on',S.kind==='G');$('kA').classList.toggle('on',S.kind==='A');
  $('q').placeholder=S.kind==='G'?'Tapez 3 lettres (ex. stu)':'Tapez 3 lettres (ex. glu)';
