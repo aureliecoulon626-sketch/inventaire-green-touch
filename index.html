@@ -122,7 +122,7 @@ const seq=(f,a,b)=>Array.from({length:b-a+1},(_,i)=>f(a+i));
 const p2=i=>String(i).padStart(2,'0');
 const OTHER='Autre accessoires';
 const EMP=[
- ['Entrepôt 1 (intérieur)','E1 · Intérieur',seq(i=>'1.'+p2(i),1,30)],
+ ['Entrepôt 1 (intérieur)','E1 · Intérieur',seq(i=>'1.'+p2(i),1,40)],
  ['Entrepôt 1 – containers','E1 · Containers',seq(i=>'Container '+i,1,10).flatMap(c=>c==='Container 3'?['Container 3 dessus','Container 3 intérieur']:[c])],
  ['Entrepôt 1 – extérieur devant','E1 · Extérieur devant',['Entre container 1 et 2','Entre container 7 et 9']],
  ['Entrepôt 2 (intérieur)','E2 · Intérieur',seq(i=>'2.'+p2(i),1,30)],
@@ -130,7 +130,7 @@ const EMP=[
  ['Entrepôt 2 – arrière (containers)','E2 · Arrière (cont. 5-6)',['Container 5','Container 6']],
  ['Entrepôt 2 – arrière (sol)','E2 · Arrière sol',seq(i=>'Sol '+i,1,40)]
 ];
-const GAZ="AMARILLO (Green Eco)|BERMUDE 40MM|BUDDY (Green Mania)|C-NATUREL (Green Touch)|DUBAÏ LIM ED|FANATIC MAUREA 50MM|GOLF (Green Eco)|GOLF XTREME 20MM (Green)|HELIOS (Green Touch)|LUCKY (Green Touch)|NATURALMENTE (Green Touch)|OSIRIS (Green Touch)|PADEL GO|PRAIRIE CHIC 2 (Green Touch)|PRAIRIE LUXE TERRA (Green Touch)|PRAIRIE PURE (Green Touch)|PRAIRIE SENSO (Green Touch)|RIO (Green Touch)|SAFE (Green)|SENSATION (Green Touch)|STADIUM PRO|STARTY (Green Eco)|STEP ONE + (Green Eco)|STRONGER (Green Touch)|STRONGY (Green Eco)|STRONGY PLUS|STUNT (Green Eco)|SUNNY (Green Mania)|SUPREME (Green Eco)|SWEET (Green Eco)|TOPY 15MM|TURBO|VRAC (Green Touch)|WORLD CUP RUGBY FA60".split('|');
+const GAZ="AMARILLO (Green Eco)|BERMUDE 40MM|BUDDY (Green Mania)|C-NATUREL (Green Touch)|DUBAÏ LIM ED|FANATIC MAUREA 50MM|GOLF (Green Eco)|GOLF XTREME 20MM (Green)|HELIOS (Green Touch)|LUCKY (Green Touch)|NATURALMENTE (Green Touch)|OSIRIS (Green Touch)|PADEL GO|PRAIRIE CHIC 2 (Green Touch)|PRAIRIE LUXE TERRA (Green Touch)|PRAIRIE PURE (Green Touch)|PRAIRIE SENSO (Green Touch)|RIO (Green Touch)|SAFE (Green)|SENSATION (Green Touch)|STADIUM PRO|STADIUM PRO LIGNES BLANCHES\u00a0|STARTY (Green Eco)|STEP ONE + (Green Eco)|STRONGER (Green Touch)|STRONGY (Green Eco)|STRONGY PLUS|STUNT (Green Eco)|SUNNY (Green Mania)|SUPREME (Green Eco)|SWEET (Green Eco)|TOPY 15MM|TURBO|VRAC (Green Touch)|WORLD CUP RUGBY FA60".split('|');
 const ACC="ANTI HERBA 1M X 25ML|ANTI HERBA 2M X 25ML|BANDE DE PONTAGE PROTAPE 20CM X 20ML|BROSSE MY BRUSH PRO|CARTOUCHE MASTIC COLLE 290 ML|COLLE BI-COMPOSANTE PROGLUE 10,80KG|DALLE AMORTISSANTE 1,50M DOMO FLEX|DALLE AMORTISSANTE 2M DOMO FLEX|DALLES|EASY BORDER KIT 4,80ML|EASY GRAVEL SPLITGRAVEL 80X80CM|EASY TAPE ADHESIVE 10CM X 5ML|EASY TAPE ADHESIVE 12CM X 10ML|GREEN FRESH 10KG|GREEN FRESH 25KG|GREEN PEP'S 5L|HAIE ARTIFICIELLE HELIX 100X100|HAIE ARTIFICIELLE LAURIER CERISE 100X100|HAIE ARTIFICIELLE LAURUS 100X100|HAIE ARTIFICIELLE LENTISC 100X100|HAIE ARTIFICIELLE MIX FOLIUM 100X100|HAIE ARTIFICIELLE VILLOSA 100X100|LIGNE DE JEUX ML|LIM BANDE SPORTAPE ML|LIM SPORT COLLE 11KG|MAX GLUE PU 250GR 20M²|MAX GLUE PU 500GR 30M²|MAX GLUE PU 750GR 40M²|MY BRUSH COMBO|OH MY SHOCK PAD 150X100|PAIRE DE FOURCHE A GUIDON|POINTE A GAZON 140MM 2,5KG|PUZZLE SHOCK PAD 17MM 100X120|SAC DE SABLE HN 31 25KG|STOPSHOCK PAD 26MM 200X150".split('|');
 const FOU=['PG','VIVA','CCG','AVG','SLG','KING','QS AHESIV','PATE','PRIMON'];
 const PEOPLE=['Alex','Pauline','Julie','Flo'];
