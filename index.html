@@ -185,6 +185,9 @@ function parseDict(txt){
  t=t.replace(/[a-z]+(?:-[a-z]+)*/g,w=>{if(w in NUMW)return String(NUMW[w]);const ps=w.split('-');return ps.every(x=>x in NUMW)?String(ps.reduce((a,x)=>a+NUMW[x],0)):w});
  t=t.replace(/(\d)\s+virgule\s+(\d)/g,'$1.$2');
  t=t.replace(/\b(?:metres?|m)\b/g,' ').replace(/[x×*]|\bsur\b/g,' par ');
+ t=t.replace(/\b(?:quantite|qte|nombre|nb)[\s:,]*(\d+)[\s,]*/g,' $1 fois ');
+ t=t.replace(/\blargeur[\s:,]*(\d+(?:\.\d+)?)[\s,]*(?:et\s*)?(?:longueur|par)[\s:,]*(\d+(?:\.\d+)?)/g,' $1 par $2 ');
+ t=t.replace(/\blongueur[\s:,]*(\d+(?:\.\d+)?)[\s,]*(?:et\s*)?largeur[\s:,]*(\d+(?:\.\d+)?)/g,' $2 par $1 ');
  let prev;do{prev=t;t=t.replace(/(par\s*\d+)\.(\d+)(\s*par)/,'$1 et $2$3')}while(t!==prev);
  const out=[],re=/(?:(\d+)\s*(?:fois|rouleaux?)\s*(?:de\s*)?)?(\d+(?:\.\d+)?)\s*par\s*(\d+(?:\.\d+)?)/g;
  const rest=t.replace(re,(m0,a,b,c)=>{out.push([a?+a:1,+b,+c]);return ' | '});
