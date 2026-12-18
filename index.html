@@ -125,7 +125,7 @@ const EMP=[
  ['Entrepôt 1 (intérieur)','E1 · Intérieur',seq(i=>'1.'+p2(i),1,40)],
  ['Entrepôt 1 – containers','E1 · Containers',seq(i=>'Container '+i,1,10).flatMap(c=>c==='Container 3'?['Container 3 dessus','Container 3 intérieur']:[c])],
  ['Entrepôt 1 – extérieur devant','E1 · Extérieur devant',['Entre container 1 et 2','Entre container 7 et 9']],
- ['Entrepôt 2 (intérieur)','E2 · Intérieur',seq(i=>'2.'+p2(i),1,30)],
+ ['Entrepôt 2 (intérieur)','E2 · Intérieur',[...seq(i=>'2.'+p2(i),1,30),'Côté porte 2 sur palette']],
  ['Entrepôt 2 – devant (containers)','E2 · Devant (cont. 3-4)',['Container 3 dessus','Container 3 intérieur','Container 4']],
  ['Entrepôt 2 – arrière (containers)','E2 · Arrière (cont. 5-6)',['Container 5','Container 6']],
  ['Entrepôt 2 – arrière (sol)','E2 · Arrière sol',seq(i=>'Sol '+i,1,40)]
