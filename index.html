@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Inventaire Green Touch</title>
 <meta name="claude:search" content="Application mobile de saisie d'inventaire de gazon synthétique et d'accessoires. On choisit l'emplacement, la position, la référence en tapant quelques lettres, le fournisseur et les dimensions de chaque rouleau, puis on envoie la ligne dans un formulaire Microsoft Forms. Gros boutons verts, pensée pour le téléphone au dépôt.">
@@ -109,6 +110,10 @@ dialog::backdrop{background:#0008}
  <h2>Mes envois sur ce téléphone</h2>
  <ol id="hist"></ol>
 </section>
+<section>
+ <p class="note" style="margin:0 0 8px">Version du <b id="ver"></b></p>
+ <button type="button" id="upd" style="width:100%">🔄 Mettre à jour l'application</button>
+</section>
 </main>
 <footer><div class="in">
  <div id="sum">Remplissez les étapes 1 à 5.</div>
@@ -136,6 +141,7 @@ const FOU=['PG','VIVA','CCG','AVG','SLG','KING','QS AHESIV','PATE','PRIMON','JAN
 const PEOPLE=['Alex','Pauline','Julie','Flo'];
 /* Lien prérempli Microsoft Forms : à compléter avec le lien fourni par le bureau.
    base = adresse du formulaire ; p = identifiant de chaque question dans le lien. */
+const VERSION='21/12/2026';
 const FORM={base:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=OrahRn-cOEm9PAaAOSignqTWBGJ2aslKqs9y6bwU2JZUQjRUQ1gyVFRIUFY4TFEwODZTV1hNUzVMUS4u',p:{ent:'r12753c9a3c13463d960cb1dbaf85f2ab',pos:'r61095e173a7b4106b0100a092eb577c1',etat:'r6b087c5f4be4446b8573216bd2cc4396',ref:'r3598e3be2d4443e99df275e0f7d2aaa0',four:'reca0b204a8a94ca18bc24500d9061fd7',qte:'r44bdf8eeafd14248a28007db8d08527b',larg:'rbf8b9f17eff442a79f5da917adfde009',long:'raab40dfadead469cbfa543d0a8557843',par:'r09fd988bf45e499594c61ea38071c549'}};
 
 const $=i=>document.getElementById(i);
@@ -174,6 +180,8 @@ function boot(saved){
   setTimeout(render,50)};
  $('next').onclick=()=>{S.ref='';S.four='';S.rolls=[];S.qa='';S.d=false;S.sent=[];$('qa').value='';render();scrollTo({top:0})};
  $('qa').value=S.qa;
+ $('ver').textContent=VERSION;
+ $('upd').onclick=()=>location.replace(location.pathname+'?v='+Date.now());
  render();renderHist();
  if(!S.who)$('dlg').showModal();
 }
