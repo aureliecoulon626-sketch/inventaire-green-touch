@@ -79,6 +79,7 @@ dialog::backdrop{background:#0008}
  <input id="q" type="search" placeholder="Tapez 3 lettres (ex. stu)" autocomplete="off">
  <div id="res"></div>
  <div class="pick" id="refv"></div>
+ <div id="vracBox" hidden style="margin-top:10px"><label for="vrac"><b>Nom du gazon (VRAC)</b></label><input id="vrac" type="text" placeholder="Tapez le nom du gazon" autocomplete="off"></div>
 </section>
 <section>
  <h2><b>4</b>Fournisseur</h2>
@@ -141,8 +142,9 @@ const FOU=['PG','VIVA','CCG','AVG','SLG','KING','QS AHESIV','PATE','PRIMON','JAN
 const PEOPLE=['Alex','Pauline','Julie','Flo'];
 /* Lien prérempli Microsoft Forms : à compléter avec le lien fourni par le bureau.
    base = adresse du formulaire ; p = identifiant de chaque question dans le lien. */
-const VERSION='21/12/2026';
-const FORM={base:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=OrahRn-cOEm9PAaAOSignqTWBGJ2aslKqs9y6bwU2JZUQjRUQ1gyVFRIUFY4TFEwODZTV1hNUzVMUS4u',p:{ent:'r12753c9a3c13463d960cb1dbaf85f2ab',pos:'r61095e173a7b4106b0100a092eb577c1',etat:'r6b087c5f4be4446b8573216bd2cc4396',ref:'r3598e3be2d4443e99df275e0f7d2aaa0',four:'reca0b204a8a94ca18bc24500d9061fd7',qte:'r44bdf8eeafd14248a28007db8d08527b',larg:'rbf8b9f17eff442a79f5da917adfde009',long:'raab40dfadead469cbfa543d0a8557843',par:'r09fd988bf45e499594c61ea38071c549'}};
+const VERSION='21/12/2026 b';
+const isV=()=>/^VRAC/.test(S.ref);
+const FORM={base:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=OrahRn-cOEm9PAaAOSignqTWBGJ2aslKqs9y6bwU2JZUQjRUQ1gyVFRIUFY4TFEwODZTV1hNUzVMUS4u',p:{ent:'r12753c9a3c13463d960cb1dbaf85f2ab',pos:'r61095e173a7b4106b0100a092eb577c1',etat:'r6b087c5f4be4446b8573216bd2cc4396',ref:'r3598e3be2d4443e99df275e0f7d2aaa0',four:'reca0b204a8a94ca18bc24500d9061fd7',qte:'r44bdf8eeafd14248a28007db8d08527b',larg:'rbf8b9f17eff442a79f5da917adfde009',long:'raab40dfadead469cbfa543d0a8557843',par:'r09fd988bf45e499594c61ea38071c549',vrac:'r1f6b206a668b4d069a33ed96a42087cb'}};
 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -152,7 +154,7 @@ const fr=v=>String(Math.round(v*100)/100).replace('.',',');
 const store=(k,v)=>{try{v===undefined?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 
-let S={who:load('gt_who',''),emp:load('gt_emp',-1),pos:load('gt_pos',''),kind:'G',ref:'',four:'',rolls:[],qa:'',d:false,sent:[]};
+let S={who:load('gt_who',''),emp:load('gt_emp',-1),pos:load('gt_pos',''),kind:'G',ref:'',four:'',rolls:[],qa:'',d:false,sent:[],vrac:''};
 let hist=load('gt_hist',[]);
 
 function boot(saved){
@@ -166,7 +168,8 @@ function boot(saved){
  $('kG').onclick=()=>{S.kind='G';S.ref='';$('q').value='';render()};
  $('kA').onclick=()=>{S.kind='A';S.ref='';$('q').value='';render()};
  $('q').oninput=renderRes;
- $('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ref=b.dataset.r;$('q').value='';render()};
+ $('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ref=b.dataset.r;$('q').value='';S.vrac='';$('vrac').value='';render()};
+ $('vrac').oninput=e=>{S.vrac=e.target.value.trim();S.sent=[];render()};
  $('add').onclick=addRoll;
  $('dadd').onclick=addDict;
  $('l').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addRoll()}};
@@ -178,7 +181,7 @@ function boot(saved){
  $('gos').onclick=e=>{const a=e.target.closest('a');if(!a||a.classList.contains('off'))return;
   const k=a.dataset.k;if(!S.sent.includes(k)){S.sent.push(k);hist.unshift(`${S.pos} · ${S.ref} · ${a.dataset.h}${S.d?' · D':''}`);hist=hist.slice(0,40);store('gt_hist',hist);renderHist()}
   setTimeout(render,50)};
- $('next').onclick=()=>{S.ref='';S.four='';S.rolls=[];S.qa='';S.d=false;S.sent=[];$('qa').value='';render();scrollTo({top:0})};
+ $('next').onclick=()=>{S.ref='';S.four='';S.rolls=[];S.qa='';S.d=false;S.sent=[];S.vrac='';$('vrac').value='';$('qa').value='';render();scrollTo({top:0})};
  $('qa').value=S.qa;
  $('ver').textContent=VERSION;
  $('upd').onclick=()=>location.replace(location.pathname+'?v='+Date.now());
@@ -227,7 +230,7 @@ function renderRes(){
 const groups=()=>{const m=new Map();S.rolls.forEach(([n,w,l])=>{const k=w+'x'+l;const g=m.get(k)||[0,w,l];g[0]+=n;m.set(k,g)});return [...m.values()]};
 function url(g){
  if(!FORM.base)return '';
- const v={ent:EMP[S.emp][0],pos:S.pos,etat:S.d?'D':'',ref:S.ref,four:S.four,qte:g?String(g[0]):S.qa,larg:g?fr(g[1]):'',long:g?fr(g[2]):'',par:S.who};
+ const v={ent:EMP[S.emp][0],pos:S.pos,etat:S.d?'D':'',ref:S.ref,four:S.four,qte:g?String(g[0]):S.qa,larg:g?fr(g[1]):'',long:g?fr(g[2]):'',par:S.who,vrac:isV()?S.vrac:''};
  const q=Object.entries(v).filter(([k,x])=>x&&FORM.p[k]).map(([k,x])=>FORM.p[k]+'='+encodeURIComponent(k==='etat'?JSON.stringify([x]):JSON.stringify(x)));
  return q.length?FORM.base+(FORM.base.includes('?')?'&':'?')+q.join('&'):FORM.base;
 }
@@ -241,15 +244,17 @@ function render(){
  $('q').placeholder=S.kind==='G'?'Tapez 3 lettres (ex. stu)':'Tapez 3 lettres (ex. glu)';
  renderRes();
  $('refv').textContent=S.ref?'✓ '+S.ref:'';
+ $('vracBox').hidden=!isV();
  [...$('fou').children].forEach(b=>b.classList.toggle('on',b.dataset.f===S.four));
  $('sG').hidden=S.kind!=='G';$('sA').hidden=S.kind!=='A';
  $('rolls').innerHTML=S.rolls.map(([n,w,l],k)=>`<li><span>${n>1?n+' × ':''}${fr(w)} × ${fr(l)} m</span><em>${fr(n*w*l)} m²</em><button type="button" data-k="${k}" aria-label="Supprimer">✕</button></li>`).join('');
  const t=tot();$('tn').textContent=t.n;$('ts').textContent=fr(t.s);
  $('dd').classList.toggle('on',S.d);
  const okQ=S.kind==='G'?S.rolls.length>0:num(S.qa)>0;
- const ok=S.who&&e&&S.pos&&S.ref&&S.four&&okQ;
- const miss=[!S.who&&'qui',!e&&'emplacement',!S.pos&&'position',!S.ref&&'référence',!S.four&&'fournisseur',!okQ&&(S.kind==='G'?'rouleaux':'quantité')].filter(Boolean);
- $('sum').textContent=ok?`${S.pos} · ${S.ref} · ${S.kind==='G'?t.n+' rouleau(x), '+fr(t.s)+' m²':'qté '+S.qa}${S.d?' · défectueux':''}`:'À compléter : '+miss.join(', ');
+ const okV=!isV()||S.vrac;
+ const ok=S.who&&e&&S.pos&&S.ref&&S.four&&okQ&&okV;
+ const miss=[!S.who&&'qui',!e&&'emplacement',!S.pos&&'position',!S.ref&&'référence',!S.four&&'fournisseur',!okQ&&(S.kind==='G'?'rouleaux':'quantité'),!okV&&'nom du gazon VRAC'].filter(Boolean);
+ $('sum').textContent=ok?`${S.pos} · ${S.ref}${isV()?' ('+S.vrac+')':''} · ${S.kind==='G'?t.n+' rouleau(x), '+fr(t.s)+' m²':'qté '+S.qa}${S.d?' · défectueux':''}`:'À compléter : '+miss.join(', ');
  const items=S.kind==='G'?groups().map(g=>({k:g[1]+'x'+g[2],g,h:`${g[0]} rlx ${fr(g[1])} × ${fr(g[2])}`})):[{k:'acc',g:null,h:'qté '+S.qa}];
  if(!ok){$('gos').innerHTML='<a class="btn go off" href="#">Envoyer dans Forms</a>';$('next').style.display='none';return}
  const N=items.length;
